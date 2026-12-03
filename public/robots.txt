@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diegomurilo85-crujah.github.io/professional-portfolio/sitemap-index.xml

@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { href, routes, ui, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { about, education, experience, independent, label, languages, leadership, milestones, pillars, stack } from '../data/profile';
+import { categories } from '../content.config';
+import { getCases } from '../cases';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const cases = await getCases(lang);
+const usedCategories = categories.filter((c) => cases.some((e) => e.data.categories.includes(c)));
+
+const description =
+  lang === 'pt'
+    ? 'Portfólio de Diego Murilo dos Santos: engenharia de dados, analytics e liderança de projetos de dados. SQL, Python, BigQuery, Google Cloud, Power BI e controladoria.'
+    : 'Portfolio of Diego Murilo dos Santos: data engineering, analytics and data project leadership. SQL, Python, BigQuery, Google Cloud, Power BI and corporate controlling.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: lang === 'pt' ? 'Engenheiro de Dados · Analytics · Liderança de Projetos' : 'Data Engineer · Analytics · Project Leadership',
+  url: new URL(href(routes.home[lang]), Astro.site).toString(),
+  sameAs: [site.github, site.linkedin].filter(Boolean),
+  knowsLanguage: ['pt-BR', 'en'],
+  knowsAbout: ['Data Engineering', 'ETL', 'SQL', 'Python', 'BigQuery', 'Google Cloud', 'Power BI', 'Data Architecture', 'Business Intelligence', 'Project Management', 'Controlling'],
+  alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+};
+---
+
+<Base lang={lang} title={site.name} description={description} path={routes.home[lang]} altPath={routes.home[lang === 'pt' ? 'en' : 'pt']} type="profile" jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-page relative grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">{t.headline}</p>
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">{site.name}</h1>
+        <p class="mt-5 text-xl font-medium text-accent-soft text-balance sm:text-2xl">{t.tagline}</p>
+        <p class="mt-5 max-w-2xl text-base text-muted sm:text-lg">{t.heroText}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn btn-primary">{t.ctaProjects}</a>
+          <a href={href(routes.resume[lang])} class="btn">{t.ctaResume}</a>
+          <a href="#contact" class="btn">{t.ctaContact}</a>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        {
+          site.photo && (
+            <img src={href(site.photo)} alt={site.name} width="160" height="160" class="mb-6 h-40 w-40 rounded-2xl border border-line object-cover" />
+          )
+        }
+        <ol class="card divide-y divide-line" aria-label={lang === 'pt' ? 'Trajetória' : 'Career path'}>
+          {
+            milestones.map((m) => (
+              <li class="flex items-center gap-4 px-5 py-4">
+                <span class="font-mono text-sm text-accent">{m.year}</span>
+                <span class="text-sm">{m.label[lang]}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="container-page py-16" aria-labelledby="pillars-title">
+    <h2 id="pillars-title" class="text-2xl font-semibold tracking-tight">{t.pillarsTitle}</h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        pillars.map((p, i) => (
+          <li class="card p-6">
+            <span class="font-mono text-xs text-accent">0{i + 1}</span>
+            <h3 class="mt-3 text-lg font-semibold">{p.title[lang]}</h3>
+            <p class="mt-2 text-sm text-muted">{p.text[lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="border-y border-line bg-ink-900/50 py-16" aria-labelledby="about-title">
+    <div class="container-page grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">01</p>
+        <h2 id="about-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.aboutTitle}</h2>
+      </div>
+      <div class="space-y-4 text-base text-slate-300 lg:col-span-8 lg:text-lg">
+        {about.map((p) => <p>{p[lang]}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container-page py-16" aria-labelledby="projects-title">
+    <p class="eyebrow">02</p>
+    <h2 id="projects-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.projectsTitle}</h2>
+    <p class="mt-3 max-w-3xl text-muted">{t.projectsIntro}</p>
+
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.filterLabel} data-filters>
+      <button type="button" class="filter-btn" aria-pressed="true" data-filter="*">{t.filterAll}</button>
+      {usedCategories.map((c) => <button type="button" class="filter-btn" aria-pressed="false" data-filter={c}>{c}</button>)}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-case-grid>
+      {cases.map((entry) => <CaseCard entry={entry} lang={lang} />)}
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section id="leadership" class="border-y border-line bg-ink-900/50 py-16" aria-labelledby="leadership-title">
+    <div class="container-page">
+      <p class="eyebrow">03</p>
+      <h2 id="leadership-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.leadershipTitle}</h2>
+      <p class="mt-3 max-w-3xl text-muted">{t.leadershipIntro}</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          leadership.map((l) => (
+            <li class="card flex flex-col p-5">
+              <h3 class="font-semibold">{l.title[lang]}</h3>
+              <p class="mt-2 flex-1 text-sm text-muted">{l.text[lang]}</p>
+              <p class="mt-4 border-t border-line pt-3 text-xs text-accent-soft">{l.evidence[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="container-page py-16" aria-labelledby="stack-title">
+    <p class="eyebrow">04</p>
+    <h2 id="stack-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.stackTitle}</h2>
+    <p class="mt-3 max-w-3xl text-muted">{t.stackIntro}</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        stack.map((g) => (
+          <div class="card p-5">
+            <h3 class="text-sm font-semibold">{g.domain[lang]}</h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {g.items.map((i) => <li class="chip">{label(i, lang)}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="border-y border-line bg-ink-900/50 py-16" aria-labelledby="experience-title">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">05</p>
+        <h2 id="experience-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.experienceTitle}</h2>
+      </div>
+      <div class="lg:col-span-8">
+        <ol class="relative border-l border-line-strong">
+          {
+            experience.map((e) => (
+              <li class="relative pb-10 pl-7 last:pb-0">
+                <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <p class="font-mono text-xs text-muted">{e.period[lang]}</p>
+                <h3 class="mt-1 text-lg font-semibold">{e.role[lang]}</h3>
+                <p class="text-sm text-accent-soft">{e.company}</p>
+                <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
+                  {e.points.map((p) => <li>{p[lang]}</li>)}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="card mt-10 p-5">
+          <h3 class="font-semibold">{t.independentTitle}</h3>
+          <p class="mt-2 text-sm text-muted">{independent[lang]}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="container-page py-16" aria-labelledby="education-title">
+    <p class="eyebrow">06</p>
+    <h2 id="education-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.educationTitle}</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        education.map((e) => (
+          <div class="card p-5">
+            <p class="font-mono text-xs text-muted">{e.period[lang]}</p>
+            <h3 class="mt-2 font-semibold">{e.degree[lang]}</h3>
+            <p class="mt-1 text-sm text-accent-soft">{e.school}</p>
+          </div>
+        ))
+      }
+    </div>
+    <h3 class="mt-10 text-lg font-semibold">{t.languagesTitle}</h3>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {languages.map((l) => <li class="chip">{l.name[lang]} · {l.level[lang]}</li>)}
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line bg-ink-900/50 py-16" aria-labelledby="contact-title">
+    <div class="container-page">
+      <p class="eyebrow">07</p>
+      <h2 id="contact-title" class="mt-2 text-3xl font-semibold tracking-tight">{t.contactTitle}</h2>
+      <p class="mt-3 max-w-2xl text-muted">{t.contactText}</p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {site.email && <li><a class="btn btn-primary" href={`mailto:${site.email}`}>{t.email}: {site.email}</a></li>}
+        {site.linkedin && <li><a class="btn" href={site.linkedin} rel="me noopener">{t.linkedin}</a></li>}
+        {site.github && <li><a class="btn" href={site.github} rel="me noopener">{t.github}</a></li>}
+        <li><a class="btn" href={href(routes.resume[lang])}>{t.ctaResume}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(38 54 77 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(38 54 77 / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 30%, transparent 75%);
+  }
+  .filter-btn {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .filter-btn:hover { border-color: var(--color-line-strong); color: var(--color-fg); }
+  .filter-btn[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink-950); font-weight: 600; }
+</style>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-case-grid] > article');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    const f = btn.dataset.filter!;
+    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    cards.forEach((c) => {
+      const match = f === '*' || c.dataset.categories!.split('|').includes(f);
+      c.hidden = !match;
+      if (match) shown++;
+    });
+    if (status) status.textContent = `${shown} / ${cards.length}`;
+  });
+</script>

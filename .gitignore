@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# test artifacts
+test-results/
+playwright-report/
+screens/
+
+# env / secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

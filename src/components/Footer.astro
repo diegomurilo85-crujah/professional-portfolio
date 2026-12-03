@@ -1,0 +1,14 @@
+---
+import { ui, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<footer class="border-t border-line py-8 text-sm text-muted no-print">
+  <div class="container-page flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p>{ui[lang].footer} <a class="link" href={site.repo}>{lang === 'pt' ? 'Código-fonte' : 'Source code'}</a></p>
+  </div>
+</footer>

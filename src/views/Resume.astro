@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, routes, ui, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { about, education, experience, label, languages, stack } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const description =
+  lang === 'pt'
+    ? 'Currículo de Diego Murilo dos Santos — engenharia de dados, analytics e gestão de projetos de dados.'
+    : 'Résumé of Diego Murilo dos Santos — data engineering, analytics and data project management.';
+const siteUrl = new URL(href(routes.home[lang]), Astro.site).toString();
+---
+
+<Base lang={lang} title={t.resumeTitle} description={description} path={routes.resume[lang]} altPath={routes.resume[other]}>
+  <div class="container-page max-w-4xl py-12">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{site.name}</h1>
+        <p class="mt-2 text-accent-soft">{t.headline}</p>
+        <p class="mt-3 text-sm text-muted">
+          {site.email && <a class="link" href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.linkedin && <> · <a class="link" href={site.linkedin}>LinkedIn</a></>}
+          {site.github && <> · <a class="link" href={site.github}>GitHub</a></>}
+          {' · '}<a class="link" href={siteUrl}>{siteUrl.replace('https://', '')}</a>
+        </p>
+      </div>
+      <button type="button" class="btn no-print" onclick="window.print()">{t.print}</button>
+    </div>
+
+    <section class="mt-10" aria-labelledby="r-summary">
+      <h2 id="r-summary" class="eyebrow">{t.resumeSummary}</h2>
+      <div class="mt-3 space-y-3 text-slate-300">{about.map((p) => <p>{p[lang]}</p>)}</div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="r-exp">
+      <h2 id="r-exp" class="eyebrow">{t.experienceTitle}</h2>
+      {
+        experience.map((e) => (
+          <div class="mt-5 break-inside-avoid">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-semibold">{e.role[lang]} · <span class="text-accent-soft">{e.company}</span></h3>
+              <span class="font-mono text-xs text-muted">{e.period[lang]}</span>
+            </div>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">{e.points.map((p) => <li>{p[lang]}</li>)}</ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="mt-10" aria-labelledby="r-edu">
+      <h2 id="r-edu" class="eyebrow">{t.educationTitle}</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        {
+          education.map((e) => (
+            <li class="flex flex-wrap justify-between gap-2">
+              <span><strong class="font-semibold">{e.degree[lang]}</strong> — {e.school}</span>
+              <span class="font-mono text-xs text-muted">{e.period[lang]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-10" aria-labelledby="r-skills">
+      <h2 id="r-skills" class="eyebrow">{t.skillsTitle}</h2>
+      <dl class="mt-3 grid gap-2 text-sm sm:grid-cols-[14rem_1fr]">
+        {
+          stack.map((g) => (
+            <>
+              <dt class="font-semibold">{g.domain[lang]}</dt>
+              <dd class="text-slate-300">{g.items.map((i) => label(i, lang)).join(' · ')}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="mt-10" aria-labelledby="r-lang">
+      <h2 id="r-lang" class="eyebrow">{t.languagesTitle}</h2>
+      <p class="mt-3 text-sm">{languages.map((l) => `${l.name[lang]}: ${l.level[lang]}`).join(' · ')}</p>
+    </section>
+  </div>
+</Base>

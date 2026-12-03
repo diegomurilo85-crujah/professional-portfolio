@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href, routes, ui, type Lang } from '../i18n';
+
+interface Props { entry: CollectionEntry<'cases'>; lang: Lang }
+const { entry, lang } = Astro.props;
+const d = entry.data;
+const slug = entry.id.split('/')[1];
+const t = ui[lang];
+const n = d.diagram.stages.length;
+---
+
+<article
+  class="card group relative flex flex-col p-5 transition-colors hover:border-line-strong"
+  data-categories={d.categories.join('|')}
+>
+  <!-- Mini pipeline glyph derived from the case diagram -->
+  <svg viewBox={`0 0 ${n * 40} 16`} class="mb-5 h-4 w-auto self-start" aria-hidden="true">
+    {
+      d.diagram.stages.map((s, i) => (
+        <g>
+          {i > 0 && <line x1={i * 40 - 28} y1="8" x2={i * 40 + 4} y2="8" stroke={s.planned ? '#36506f' : '#38bdf8'} stroke-width="1.5" stroke-dasharray={s.planned ? '3 3' : undefined} />}
+          <rect x={i * 40 + 4} y="2" width="12" height="12" rx="3" fill={s.planned ? 'none' : '#38bdf8'} stroke={s.planned ? '#36506f' : 'none'} stroke-width="1.5" />
+        </g>
+      ))
+    }
+  </svg>
+  <p class="eyebrow">{String(d.order).padStart(2, '0')} · {d.kind === 'lab' ? t.lab : t.corporate}</p>
+  <h3 class="mt-2 text-lg font-semibold leading-snug">
+    <a href={href(routes.case(slug, lang))} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {d.title}
+    </a>
+  </h3>
+  <p class="mt-2 flex-1 text-sm text-muted">{d.summary}</p>
+  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t.stackLabel}>
+    {d.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}
+  </ul>
+  <p class="mt-4 text-sm font-semibold text-accent-soft group-hover:text-fg" aria-hidden="true">{t.readCase} →</p>
+</article>
+
+<style>
+  article:has(a:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+</style>

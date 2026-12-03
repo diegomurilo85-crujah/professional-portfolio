@@ -1,0 +1,106 @@
+---
+import { ui, htmlLang, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const fmt = new Intl.NumberFormat(htmlLang[lang], { maximumFractionDigits: 0 });
+const pct = new Intl.NumberFormat(htmlLang[lang], { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const L = (pt: string, en: string) => (lang === 'pt' ? pt : en);
+
+// Fictitious figures (thousands). Subtotals are computed so the statement always ties out.
+const gross = 12400, deductions = -1860, cogs = -5900, opex = -2480, dep = -310, fin = -240, tax = -470;
+const net = gross + deductions;
+const grossProfit = net + cogs;
+const ebitda = grossProfit + opex;
+const ebit = ebitda + dep;
+const ebt = ebit + fin;
+const profit = ebt + tax;
+
+const lines = [
+  { label: L('Receita bruta', 'Gross revenue'), v: gross },
+  { label: L('(−) Deduções', '(−) Deductions'), v: deductions },
+  { label: L('Receita líquida', 'Net revenue'), v: net, total: true },
+  { label: L('(−) Custo dos produtos vendidos', '(−) Cost of goods sold'), v: cogs },
+  { label: L('Lucro bruto', 'Gross profit'), v: grossProfit, total: true },
+  { label: L('(−) Despesas operacionais', '(−) Operating expenses'), v: opex },
+  { label: 'EBITDA', v: ebitda, total: true },
+  { label: L('(−) Depreciação e amortização', '(−) Depreciation and amortization'), v: dep },
+  { label: L('(−) Resultado financeiro', '(−) Net financial result'), v: fin },
+  { label: L('(−) IR e CSLL', '(−) Income taxes'), v: tax },
+  { label: L('Lucro líquido', 'Net income'), v: profit, total: true },
+];
+const kpis = [
+  { label: L('Receita líquida', 'Net revenue'), value: fmt.format(net) },
+  { label: L('Margem bruta', 'Gross margin'), value: pct.format(grossProfit / net) },
+  { label: L('Margem EBITDA', 'EBITDA margin'), value: pct.format(ebitda / net) },
+  { label: L('Margem líquida', 'Net margin'), value: pct.format(profit / net) },
+];
+const monthly = [780, 810, 840, 860, 870, 880, 890, 900, 910, 920, 930, 950];
+if (monthly.reduce((a, b) => a + b, 0) !== net) throw new Error('DRE demo: monthly revenue must sum to net revenue');
+const months = 'JFMAMJJASOND'; // month initials are identical in PT and EN
+const max = Math.max(...monthly);
+const W = 360, H = 120, bw = W / monthly.length;
+---
+
+<section class="card p-5 md:p-6" aria-labelledby="demo-title">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <h2 id="demo-title" class="font-semibold">{L('DRE gerencial — painel demonstrativo', 'Management P&L — demo dashboard')}</h2>
+    <p class="inline-flex items-center gap-2 rounded-full border border-warn/50 px-3 py-1 text-xs font-semibold text-warn">
+      <span aria-hidden="true">●</span>{t.demoNote}
+    </p>
+  </div>
+
+  <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    {
+      kpis.map((k) => (
+        <div class="rounded-lg border border-line bg-ink-800 p-4">
+          <dt class="text-xs text-muted">{k.label}</dt>
+          <dd class="mt-1 text-2xl font-semibold tabular-nums">{k.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="mt-5 grid gap-5 lg:grid-cols-5">
+    <div class="lg:col-span-3 overflow-x-auto">
+      <table class="w-full min-w-[18rem] text-sm">
+        <caption class="sr-only">{L('Demonstração do resultado, valores fictícios em milhares', 'Income statement, fictitious values in thousands')}</caption>
+        <thead>
+          <tr class="text-left text-xs text-muted">
+            <th scope="col" class="pb-2 font-medium">{L('Conta', 'Line item')}</th>
+            <th scope="col" class="pb-2 text-right font-medium">{L('Valor (mil)', 'Amount (k)')}</th>
+            <th scope="col" class="pb-2 pl-3 text-right font-medium">{L('% RL', '% net rev.')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            lines.map((l) => (
+              <tr class:list={['border-t border-line', l.total && 'font-semibold text-fg']}>
+                <th scope="row" class:list={['py-2 text-left font-normal', l.total ? 'font-semibold' : 'text-muted']}>{l.label}</th>
+                <td class:list={['py-2 text-right tabular-nums', l.v < 0 && 'text-muted']}>{fmt.format(l.v)}</td>
+                <td class="py-2 pl-3 text-right tabular-nums text-muted">{pct.format(l.v / net)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <figure class="lg:col-span-2">
+      <figcaption class="mb-2 text-xs text-muted">{L('Receita líquida mensal (mil)', 'Monthly net revenue (k)')}</figcaption>
+      <svg viewBox={`0 0 ${W} ${H + 18}`} class="w-full" role="img" aria-label={L('Gráfico de barras: receita líquida mensal fictícia, crescente de 780 a 950 mil', 'Bar chart: fictitious monthly net revenue rising from 780k to 950k')}>
+        {
+          monthly.map((v, i) => {
+            const h = (v / max) * H;
+            return (
+              <g>
+                <rect x={i * bw + 4} y={H - h} width={bw - 8} height={h} rx="3" fill="#38bdf8" opacity={0.45 + (0.55 * i) / (monthly.length - 1)} />
+                <text x={i * bw + bw / 2} y={H + 14} text-anchor="middle" font-size="10" fill="#94a3b8">{months[i]}</text>
+              </g>
+            );
+          })
+        }
+      </svg>
+    </figure>
+  </div>
+</section>

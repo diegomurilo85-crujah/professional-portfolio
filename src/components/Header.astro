@@ -1,0 +1,78 @@
+---
+import { href, routes, ui, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; altPath: string }
+const { lang, altPath } = Astro.props;
+const t = ui[lang];
+const home = href(routes.home[lang]);
+const sections = ['about', 'projects', 'leadership', 'stack', 'experience', 'contact'] as const;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-ink-950/95 no-print">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href={home} class="flex items-center gap-3 font-semibold tracking-tight">
+      <span aria-hidden="true" class="grid h-9 w-9 place-items-center rounded-lg border border-line-strong bg-ink-800 font-mono text-sm text-accent">{site.initials}</span>
+      <span class="sr-only sm:not-sr-only">{site.name}</span>
+    </a>
+
+    <nav aria-label={lang === 'pt' ? 'Principal' : 'Main'} class="flex items-center gap-1">
+      <ul
+        id="site-nav"
+        class="absolute inset-x-0 top-16 hidden flex-col border-b border-line bg-ink-950 px-5 py-3 lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0"
+      >
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`${home}#${s}`} class="block rounded-md px-3 py-3 text-sm text-muted hover:text-fg lg:py-2">
+                {t.nav[s]}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={href(routes.resume[lang])} class="block rounded-md px-3 py-3 text-sm text-muted hover:text-fg lg:py-2">{t.nav.resume}</a>
+        </li>
+      </ul>
+      <a
+        href={href(altPath)}
+        hreflang={lang === 'pt' ? 'en' : 'pt-BR'}
+        lang={lang === 'pt' ? 'en' : 'pt-BR'}
+        class="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line px-3 font-mono text-xs text-fg hover:border-accent"
+        data-testid="lang-switch">{t.langLabel}<span class="sr-only"> — {t.switchLang}</span></a
+      >
+      <button
+        type="button"
+        class="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line lg:hidden"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label={t.menu}
+        data-label-open={t.menu}
+        data-label-close={t.closeMenu}
+        id="menu-toggle"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 6h14M3 10h14M3 14h14"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
+      nav.classList.toggle('hidden', !open);
+      nav.classList.toggle('flex', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+  }
+</script>
