@@ -58,7 +58,8 @@ tabela usa a mediana.
 | # | Severidade | Defeito | Correção |
 |---|---|---|---|
 | 1 | Média | axe `label-content-name-mismatch` no logo e no seletor de idioma (nome acessível ≠ texto visível) | Iniciais com `aria-hidden`; nome em `sr-only` no mobile; seletor "EN — Read in English" via `sr-only` |
-| 2 | Baixa | Regra de auditoria acusava "90%" em classe CSS de opacidade (falso positivo) | Regra restrita a "redução … 90%" |
+| 2 | Baixa | Regra de métricas não validadas acusava um valor de opacidade em CSS (falso positivo) | Regra restrita a alegações de redução percentual |
+| 4 | Baixa | O segundo push falhou no CI: este relatório citava o padrão proibido literalmente; localmente passou porque a auditoria rodou antes do `git add` | Texto reescrito; auditoria passa a rodar após o stage. O deploy foi bloqueado como esperado |
 | 3 | Baixa | `backdrop-blur` no cabeçalho fixo aumentava o custo de pintura no mobile | Fundo sólido semitransparente |
 
 Falhas críticas ou altas abertas: **0**.
