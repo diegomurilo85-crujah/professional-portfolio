@@ -2,7 +2,6 @@
 title: Engenharia de Dados Contábeis e Financeiros
 summary: Extração de dados de ERP com SQL complexo, tratamento de duplicidades e modelagem analítica para ECD e ECF — estruturando bases contábeis e fiscais para consumo em BigQuery e Power BI.
 order: 2
-kind: corporate
 categories: [Data Engineering, Business Intelligence]
 stack: [SQL, Oracle, TOTVS Protheus, BigQuery, Python, Modelagem dimensional, Power BI]
 role: Engenharia e modelagem de dados

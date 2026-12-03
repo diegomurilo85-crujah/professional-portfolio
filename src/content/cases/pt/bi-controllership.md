@@ -2,7 +2,6 @@
 title: Business Intelligence e Controladoria Corporativa
 summary: Dashboards e modelos semânticos em Power BI para análises contábeis, fiscais e gerenciais — unindo DAX e modelagem dimensional à leitura de DRE, balanço e indicadores financeiros.
 order: 4
-kind: corporate
 categories: [Business Intelligence, Project Leadership]
 stack: [Power BI, DAX, SQL, Modelagem dimensional, BigQuery]
 role: Desenvolvimento de soluções de BI e condução de projetos de BI

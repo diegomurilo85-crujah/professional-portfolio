@@ -16,7 +16,6 @@ const { Content } = await render(entry);
 const all = await getCases(lang);
 const next = all[(all.findIndex((e) => e.id === entry.id) + 1) % all.length];
 const other: Lang = lang === 'pt' ? 'en' : 'pt';
-const lab = d.kind === 'lab';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -34,7 +33,7 @@ const jsonLd = {
     <header class="border-b border-line">
       <div class="container-page py-12 md:py-16">
         <a href={`${href(routes.home[lang])}#projects`} class="text-sm text-muted hover:text-fg">{t.backToProjects}</a>
-        <p class="eyebrow mt-6">{String(d.order).padStart(2, '0')} · {lab ? t.lab : t.corporate}</p>
+        <p class="eyebrow mt-6">{String(d.order).padStart(2, '0')} · {t.corporate}</p>
         <h1 class="mt-3 max-w-4xl text-3xl font-bold tracking-tight text-balance md:text-5xl">{d.title}</h1>
         <p class="mt-5 max-w-3xl text-lg text-muted">{d.summary}</p>
         <ul class="mt-6 flex flex-wrap gap-2" aria-label={lang === "pt" ? "Categorias" : "Categories"}>
@@ -49,12 +48,12 @@ const jsonLd = {
             <dd class="mt-1 flex flex-wrap gap-1">{d.stack.map((s) => <span class="chip">{s}</span>)}</dd>
           </div>
         </dl>
-        <p class="notice mt-6"><span aria-hidden="true">ⓘ</span><span>{lab ? t.labDisclaimer : t.confidentiality}</span></p>
+        <p class="notice mt-6"><span aria-hidden="true">ⓘ</span><span>{t.confidentiality}</span></p>
       </div>
     </header>
 
     <div class="container-page space-y-8 py-12">
-      <Diagram lang={lang} title={d.diagram.title} stages={d.diagram.stages} lab={lab} />
+      <Diagram lang={lang} title={d.diagram.title} stages={d.diagram.stages} />
       {d.demo === 'dre' && <DreDemo lang={lang} />}
       <div class="prose-case">
         <Content />

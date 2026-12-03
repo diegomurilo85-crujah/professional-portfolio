@@ -2,7 +2,6 @@
 title: Accounting & Financial Data Engineering
 summary: ERP extraction with complex SQL, duplicate handling and analytical modeling of ECD and ECF bookkeeping files — structuring accounting and tax data for BigQuery and Power BI.
 order: 2
-kind: corporate
 categories: [Data Engineering, Business Intelligence]
 stack: [SQL, Oracle, TOTVS Protheus, BigQuery, Python, Dimensional modeling, Power BI]
 role: Data engineering and modeling

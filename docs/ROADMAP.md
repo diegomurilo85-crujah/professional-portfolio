@@ -1,25 +1,19 @@
 # Roadmap
 
-## V1.0 — entregue
+## Entregue
 
-Site bilíngue, 6 estudos de caso, liderança, stack, experiência, formação, currículo HTML, SEO, testes E2E e de
-acessibilidade, auditoria de confidencialidade, CI/CD no GitHub Pages.
+- **1.0.0:** site bilíngue, estudos de caso, liderança, stack, experiência, formação, currículo HTML, SEO, testes E2E
+  e de acessibilidade, auditoria de confidencialidade, CI/CD no GitHub Pages.
+- **1.1.0:** foto profissional, currículo em PDF (PT/EN), conteúdo tributário e de liderança ampliado, cinco estudos
+  de caso consolidados, testes de regressão e execução em Firefox e WebKit.
 
-## V1.1 — backlog
+## Próximas melhorias técnicas
 
-| Item | Dependência |
+| Item | Benefício |
 |---|---|
-| Link do LinkedIn | Usuário confirmar a URL pública do perfil |
-| Foto profissional | Usuário autorizar a publicação |
-| PDF do currículo sanitizado (sem telefone/cidade) para download | Usuário aprovar o arquivo |
-| Resultados quantitativos nos estudos de caso | Validação e autorização de divulgação |
-| Atualizar o estudo de caso do laboratório GCP conforme etapas forem implementadas | Evolução do projeto |
-| Publicar o laboratório GCP em repositório público e linkar no caso | Usuário decidir |
-| ESLint + Prettier no CI | — |
-| Lighthouse CI no pipeline | — |
-| Domínio próprio | Decisão do usuário (custo) |
-
-## Ideias futuras
-
-Artigos técnicos curtos, mais demonstrações interativas com dados fictícios e um caso dedicado a gestão de
-projeto (planejamento, riscos e homologação) quando houver material publicável.
+| ESLint e Prettier no CI | Padronização de código |
+| Lighthouse CI no pipeline | Regressão de desempenho detectada automaticamente |
+| Geração do PDF do currículo no CI | PDF sempre sincronizado com a página HTML |
+| Firefox e WebKit no CI | Cobertura multi-navegador a cada push |
+| Novos estudos de caso | Basta adicionar um par de arquivos Markdown (PT/EN) |
+| Domínio próprio | URL mais curta |

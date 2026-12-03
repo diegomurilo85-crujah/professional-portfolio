@@ -27,6 +27,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     font-family: var(--font-sans);
@@ -121,9 +122,15 @@
   .prose-case th { color: var(--color-fg); font-weight: 600; }
 }
 
+@page { size: A4; margin: 14mm 14mm 16mm; }
 @media print {
-  html, body { background: #fff !important; color: #111 !important; }
+  html, body { background: #fff !important; color: #1e293b !important; font-size: 10.5pt; }
+  * { color: #1e293b !important; box-shadow: none !important; }
   .no-print { display: none !important; }
-  .card { background: #fff !important; border-color: #ccc !important; }
-  a { color: #111 !important; }
+  .card { background: #fff !important; border-color: #cbd5e1 !important; }
+  .eyebrow { color: #0369a1 !important; border-bottom: 1px solid #cbd5e1; padding-bottom: 2pt; }
+  h1, h2, h3, strong { color: #0f172a !important; }
+  a { color: #0369a1 !important; text-decoration: none !important; }
+  main > div { padding-top: 0 !important; padding-bottom: 0 !important; }
+  section { break-inside: auto; }
 }

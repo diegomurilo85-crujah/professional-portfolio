@@ -1,11 +1,11 @@
 # Portfólio profissional — Diego Murilo dos Santos
 
-**Data Engineering | Analytics | Project Leadership**
+**Analista de Dados · Data Engineering | Analytics | Project Leadership**
 
 Site: https://diegomurilo85-crujah.github.io/professional-portfolio/
 
-Portfólio bilíngue (PT-BR / EN) com trajetória, competências, liderança e seis estudos de caso de engenharia de
-dados, BI, automação, governança e cloud. Projetos corporativos aparecem anonimizados, com arquiteturas
+Portfólio bilíngue (PT-BR / EN) com trajetória, competências, liderança e cinco estudos de caso de engenharia de
+dados, BI, automação tributária e contábil, governança e cloud. Projetos corporativos aparecem anonimizados, com arquiteturas
 conceituais simplificadas e demonstrações com dados fictícios.
 
 > **EN:** Bilingual (PT-BR / EN) professional portfolio — static site built with Astro, TypeScript and Tailwind CSS,
@@ -50,7 +50,7 @@ docs/                                documentação técnica
 ## Adicionar um estudo de caso
 
 1. Crie `src/content/cases/pt/<slug>.md` e `src/content/cases/en/<slug>.md` com o mesmo `slug`.
-2. Preencha o frontmatter (`title`, `summary`, `order`, `kind`, `categories`, `stack`, `role`, `context`, `period`,
+2. Preencha o frontmatter (`title`, `summary`, `order`, `categories`, `stack`, `role`, `context`, `period`,
    `diagram`). O schema em `src/content.config.ts` valida tudo no build.
 3. Escreva o corpo com as seções `##` (visão geral, contexto, problema, ... aprendizados).
 4. Rode `npm run verify` e faça push para `main`.

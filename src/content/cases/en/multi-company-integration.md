@@ -1,8 +1,7 @@
 ---
 title: Multi-Company Integration, Governance & Data Security
-summary: Automated REST API ingestion for multiple companies, stored in PostgreSQL and BigQuery, with load integrity controls and data segregation between companies.
+summary: Automated REST API ingestion for multiple companies, stored in PostgreSQL and BigQuery, with load integrity controls and data segregation by company.
 order: 5
-kind: corporate
 categories: [Data Governance, Data Engineering, Automation]
 stack: [Python, REST APIs, PostgreSQL, Supabase, BigQuery, SQL]
 role: Design and development of the integration pipelines
@@ -14,72 +13,72 @@ diagram:
     - label: Source systems
       items: [ERPs and APIs per company]
     - label: Automated ingestion
-      items: [Python, REST APIs, Scheduling]
+      items: [Python, REST APIs]
     - label: Integrity control
       items: [Load validation, Company identifier on every record]
-    - label: Segregated storage
+    - label: Storage
       items: [PostgreSQL, BigQuery]
-    - label: Controlled access
-      items: [Each company sees only its own data]
+    - label: Segregated consumption
+      items: [Data filtered by company]
 ---
 
 ## Overview
 
-Automated REST API ingestion pipelines that process data from **multiple companies** in a shared structure, storing it in PostgreSQL and BigQuery with **load integrity controls** and **data segregation** between companies.
+Automated REST API ingestion pipelines that process data from **multiple companies** in a shared structure, storing it in PostgreSQL and BigQuery with **load integrity controls** and **data segregation** by company.
 
 ## Business context
 
-When a platform serves many companies, integration and security go hand in hand: data collection from different systems must be automated while guaranteeing that one company’s information never mixes with another’s.
+When a data platform serves many companies, integration and governance go hand in hand: data collection from different systems must be automated while keeping each company’s information separate and consistent.
 
 ## Problem
 
 - Collecting data from multiple sources with different formats and availability.
-- Scaling the number of companies without multiplying manual processes.
-- Strict isolation between different companies’ data.
+- Serving more companies without multiplying manual processes.
+- Keeping data from different companies separate.
 
 ## Objectives
 
 - Automate ingestion through REST APIs.
-- Process many companies with the same pipeline.
-- Guarantee load integrity and data segregation.
+- Process many companies with a single solution.
+- Control load integrity and segregate data by company.
 
 ## My responsibilities
 
-Building the automated ingestion, the multi-company processing and the integrity and segregation controls, as well as PostgreSQL and BigQuery storage.
+Building the automated ingestion, the multi-company processing and the integrity and data segregation controls, with PostgreSQL and BigQuery storage.
 
 ## Architecture and flow
 
-Each run collects data from each company’s sources, validates the load, tags every record with its company and writes to segregated structures. Data access follows that identifier: each company sees only its own data. The diagram above shows the flow in a simplified, conceptual form.
+Each run collects data from each company’s sources, validates the load, tags every record with its company and stores data in a segregated way. Consumption is filtered by that identifier. The diagram above shows the flow in a simplified, conceptual form.
+
+## Requirements, controls and limits of this description
+
+| Aspect | Description |
+|---|---|
+| **Architecture requirements** | Data segregation by company and load integrity defined as requirements from the design of the pipelines. |
+| **Implemented controls** | Automated REST API ingestion; multi-company processing; load integrity controls; data segregation by company in storage and consumption. |
+| **What this case study does not claim** | Absolute security guarantees, certifications or security audit results. Configurations, credentials and details of the real environment are not described. |
 
 ## Key challenges
 
-- Handling source failures and downtime without silent partial loads.
-- Keeping a single generic pipeline for companies with different specifics.
-- Enforcing isolation across every layer — ingestion, storage and consumption.
+- Handling source failures and downtime without unnoticed partial loads.
+- Serving companies with different specifics without building one process per client.
+- Keeping the company identifier consistent from ingestion to consumption.
 
 ## Technical decisions
 
-- **Company identifier as a mandatory part of the data**, from ingestion to consumption.
-- **Pipeline parameterized by company**, instead of one process per client.
-- **Validate before write**, so inconsistent loads never reach analysis.
+- **Company identifier as a mandatory part of the data**, from ingestion onwards.
+- **Processing parameterized by company**, instead of one isolated process per client.
+- **Load validation** as an explicit pipeline step before data is used in analysis.
 
-## Management, risk and rollout
+## Management and governance
 
-- Risks treated as requirements: data isolation and integrity were acceptance criteria, not afterthoughts.
-- Integrations went through acceptance testing before release to business users.
-- Companies onboarded gradually, validating pipeline behavior at each step.
-
-## Quality and governance
-
-- Load integrity controls.
-- Data segregation by company.
-- This case study does not describe configurations, credentials or security details of the real environment.
+Segregation and integrity were treated as product requirements, discussed alongside functional requirements rather than added later. This links data engineering and risk management: the pipeline design already answers who can access which data and how an inconsistent load is detected.
 
 ## Results
 
-- **Qualitative:** automated, scalable ingestion for multiple companies, with integrity and data segregation built into the solution.
+- **Qualitative:** automated ingestion for multiple companies, with integrity controls and data segregation built into the solution.
 - **Quantitative:** not published — company counts and volumes are confidential.
 
 ## Lessons learned
 
-In multi-company environments, security is an architecture decision. Designing data isolation into the pipeline from day one is simpler and safer than adding it later.
+In multi-company environments, governance is an architecture decision. Defining the company identifier and load validation in the very first design is simpler and more reliable than adding them later.

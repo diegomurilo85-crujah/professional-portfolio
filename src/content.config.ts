@@ -18,7 +18,6 @@ const cases = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
-    kind: z.enum(['corporate', 'lab']),
     categories: z.array(z.enum(categories)).min(1),
     stack: z.array(z.string()).min(1),
     role: z.string(),
@@ -27,7 +26,7 @@ const cases = defineCollection({
     diagram: z.object({
       title: z.string(),
       stages: z.array(
-        z.object({ label: z.string(), items: z.array(z.string()), planned: z.boolean().optional() }),
+        z.object({ label: z.string(), items: z.array(z.string()) }),
       ),
     }),
     demo: z.enum(['dre']).optional(),

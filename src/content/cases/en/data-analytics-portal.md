@@ -2,7 +2,6 @@
 title: Integrated Data & Analytics Platform
 summary: Corporate portal that centralizes, processes and serves accounting and financial data for analysis — owned both as Product Owner and as lead of its data layer.
 order: 1
-kind: corporate
 categories: [Data Engineering, Project Leadership, Cloud]
 stack: [SQL, Python, BigQuery, Google Cloud Platform, PostgreSQL, REST APIs, Power BI, Git]
 role: Product Owner and developer of the database and analytics layer

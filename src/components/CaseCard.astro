@@ -17,15 +17,15 @@ const n = d.diagram.stages.length;
   <!-- Mini pipeline glyph derived from the case diagram -->
   <svg viewBox={`0 0 ${n * 40} 16`} class="mb-5 h-4 w-auto self-start" aria-hidden="true">
     {
-      d.diagram.stages.map((s, i) => (
+      d.diagram.stages.map((_, i) => (
         <g>
-          {i > 0 && <line x1={i * 40 - 28} y1="8" x2={i * 40 + 4} y2="8" stroke={s.planned ? '#36506f' : '#38bdf8'} stroke-width="1.5" stroke-dasharray={s.planned ? '3 3' : undefined} />}
-          <rect x={i * 40 + 4} y="2" width="12" height="12" rx="3" fill={s.planned ? 'none' : '#38bdf8'} stroke={s.planned ? '#36506f' : 'none'} stroke-width="1.5" />
+          {i > 0 && <line x1={i * 40 - 28} y1="8" x2={i * 40 + 4} y2="8" stroke="#38bdf8" stroke-width="1.5" />}
+          <rect x={i * 40 + 4} y="2" width="12" height="12" rx="3" fill="#38bdf8" />
         </g>
       ))
     }
   </svg>
-  <p class="eyebrow">{String(d.order).padStart(2, '0')} · {d.kind === 'lab' ? t.lab : t.corporate}</p>
+  <p class="eyebrow">{String(d.order).padStart(2, '0')} · {t.corporate}</p>
   <h3 class="mt-2 text-lg font-semibold leading-snug">
     <a href={href(routes.case(slug, lang))} class="after:absolute after:inset-0 focus-visible:outline-none">
       {d.title}

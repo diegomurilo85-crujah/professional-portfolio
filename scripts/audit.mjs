@@ -23,6 +23,10 @@ const rules = [
   // Unvalidated claims and private project/client identifiers (see internal discovery)
   ['Unvalidated metric', /redu\w*[^.]{0,40}90\s?%|1\.?500\+?\s*(?:clientes|clients)|100\+?\s*dashboards|mais de 10 anos|10\+ years/i],
   ['Unconfirmed employer', /ex[ií]mio/i],
+  // Third element: files allowed to contain the pattern (the regression test asserts its absence on the site).
+  ['Private career info', /recoloca[cç][aã]o|candidatura|mentoria|mentorship|interview prep|prepara[cç][aã]o para entrevista/i, /^tests\//],
+  ['Target company name', /\bDOT\b/],
+  ['GCP lab (removed in 1.1)', /gcp-data-lab|event-analytics-pipeline|analytics-lab/i, /^tests\//],
   ['Private repo/client id', /k5n2a0p|neocode|contel-bi|stylelife|lead-finder|open-jarvis|projeto-x|dataview/i],
 ];
 
@@ -49,7 +53,8 @@ files = [...new Set(files.map((f) => f.replaceAll('\\', '/')))].filter((f) => te
 const findings = [];
 for (const f of files) {
   const text = readFileSync(f, 'utf8');
-  for (const [name, re] of rules) {
+  for (const [name, re, allow] of rules) {
+    if (allow?.test(f)) continue;
     const m = text.match(re);
     if (m) findings.push(`${f}: ${name} -> "${m[0].slice(0, 40)}"`);
   }

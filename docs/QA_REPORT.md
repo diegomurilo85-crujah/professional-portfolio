@@ -41,8 +41,6 @@ link de pular para o conteúdo via teclado · axe-core WCAG 2.0/2.1/2.2 A/AA em 
 | `/en/` | desktop | 100 | 100 | 100 | 100 |
 | `/projetos/bi-controllership/` | mobile | 98 [100,98,87] | 100 | 100 | 100 |
 | `/projetos/bi-controllership/` | desktop | 100 | 100 | 100 | 100 |
-| `/en/projects/gcp-data-lab/` | mobile | 92 [100,92,72] | 100 | 100 | 100 |
-| `/en/projects/gcp-data-lab/` | desktop | 100 [100,100,99] | 100 | 100 | 100 |
 | `/curriculo/` | mobile | 100 | 100 | 100 | 100 |
 | `/curriculo/` | desktop | 100 | 100 | 100 | 100 |
 

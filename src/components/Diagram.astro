@@ -1,32 +1,24 @@
 ---
 import { ui, type Lang } from '../i18n';
 
-interface Stage { label: string; items: string[]; planned?: boolean }
-interface Props { lang: Lang; title: string; stages: Stage[]; lab?: boolean }
-const { lang, title, stages, lab = false } = Astro.props;
+interface Stage { label: string; items: string[] }
+interface Props { lang: Lang; title: string; stages: Stage[] }
+const { lang, title, stages } = Astro.props;
 const t = ui[lang];
 ---
 
 <figure class="card overflow-hidden p-5 md:p-6" aria-labelledby="diagram-title">
   <figcaption class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
     <span id="diagram-title" class="font-semibold">{title}</span>
-    <span class="text-xs text-muted">{lab ? t.labDiagramNote : t.diagramNote}</span>
+    <span class="text-xs text-muted">{t.diagramNote}</span>
   </figcaption>
   <ol class="grid gap-3 lg:grid-flow-col lg:auto-cols-fr lg:gap-0">
     {
       stages.map((s, i) => (
         <li class="relative flex flex-col lg:flex-row lg:items-stretch">
-          <div
-            class:list={[
-              'flex-1 rounded-lg border p-4',
-              s.planned ? 'border-dashed border-line-strong bg-transparent' : 'border-line bg-ink-800',
-            ]}
-          >
-            <div class="mb-2 flex items-center justify-between gap-2">
-              <span class="font-mono text-[0.6875rem] text-muted">{String(i + 1).padStart(2, '0')}</span>
-              {s.planned && <span class="font-mono text-[0.6875rem] text-warn">{t.planned}</span>}
-            </div>
-            <p class:list={['text-sm font-semibold', s.planned ? 'text-muted' : 'text-accent-soft']}>{s.label}</p>
+          <div class="flex-1 rounded-lg border border-line bg-ink-800 p-4">
+            <span class="mb-2 block font-mono text-[0.6875rem] text-muted">{String(i + 1).padStart(2, '0')}</span>
+            <p class="text-sm font-semibold text-accent-soft">{s.label}</p>
             <ul class="mt-2 space-y-1 text-[0.8125rem] text-muted">
               {s.items.map((it) => <li>{it}</li>)}
             </ul>

@@ -17,7 +17,7 @@ bordas discretas, tipografia limpa, quase nenhum gradiente e animações apenas 
 | `accent-soft` | `#7DD3FC` | Links e texto de destaque sobre fundo escuro |
 | `fg` | `#F1F5F9` | Texto principal |
 | `muted` | `#94A3B8` | Texto secundário |
-| `warn` | `#FBBF24` | Selo "dados fictícios" e etapa "Roadmap" |
+| `warn` | `#FBBF24` | Selo "dados fictícios" |
 
 ### Contraste (WCAG 2.2 AA)
 
@@ -49,10 +49,11 @@ Validado também pelo axe-core na suíte Playwright (regra `color-contrast`).
 
 | Componente | Arquivo | Notas |
 |---|---|---|
-| Header | `components/Header.astro` | Fixo; nav inline ≥ 1024 px, menu com `aria-expanded` abaixo disso; Esc fecha |
-| Footer | `components/Footer.astro` | Créditos e link do código-fonte |
+| Header | `components/Header.astro` | Fixo; foto 36 px (`avatar-80.webp`, decorativa, `alt=""`) + nome; nav inline ≥ 1024 px, menu com `aria-expanded` abaixo disso; Esc fecha |
+| Footer | `components/Footer.astro` | LinkedIn (quando configurado), GitHub e código-fonte |
+| Foto | `views/Home.astro`, `views/Resume.astro` | WebP 320/640 com `srcset`, `width`/`height` fixos, borda `line-strong`, `alt` descritivo |
 | CaseCard | `components/CaseCard.astro` | Card inteiro clicável (link com `::after`), glifo do pipeline gerado do diagrama |
-| Diagram | `components/Diagram.astro` | Etapas do frontmatter; horizontal em `lg`, vertical no mobile; `planned` = tracejado + selo "Roadmap" |
+| Diagram | `components/Diagram.astro` | Etapas do frontmatter; horizontal em `lg`, vertical no mobile |
 | DreDemo | `components/DreDemo.astro` | KPIs, tabela da DRE e gráfico SVG; selo "Demonstração ilustrativa com dados fictícios" |
 | `.card`, `.chip`, `.btn`, `.btn-primary`, `.link`, `.eyebrow`, `.notice`, `.prose-case` | `styles/global.css` | Classes de componente reutilizáveis |
 

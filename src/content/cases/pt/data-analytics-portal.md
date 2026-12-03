@@ -2,7 +2,6 @@
 title: Plataforma Integrada de Dados e Analytics
 summary: Portal corporativo que centraliza, trata e disponibiliza dados contábeis e financeiros para análise — com atuação simultânea como Product Owner e responsável pela camada de dados.
 order: 1
-kind: corporate
 categories: [Data Engineering, Project Leadership, Cloud]
 stack: [SQL, Python, BigQuery, Google Cloud Platform, PostgreSQL, APIs REST, Power BI, Git]
 role: Product Owner e desenvolvedor da camada de banco de dados e analytics

@@ -1,82 +1,90 @@
 ---
-title: Accounting Automation & Applied AI
-summary: AI-assisted automation of accounting validations — including chart-of-accounts mapping checks — and LLM-based agents for repetitive tasks, grounded in years of hands-on accounting experience.
+title: Tax & Accounting Automation and Applied AI
+summary: From tax process automation at ROIT — cross-checking tax documents against EFD-Contribuições and EFD-ICMS/IPI filings, tax reconciliations and PIS, COFINS and ICMS rules — to AI-assisted accounting validations at Planning.
 order: 3
-kind: corporate
-categories: [Automation, Data Engineering, Project Leadership]
-stack: [Python, SQL, LLMs, AI agents, REST APIs, BigQuery]
-role: Automation design and development; automation project management (ROIT)
-context: Independent audit and accounting consulting
-period: 2022 – 2026
+categories: [Automation, Project Leadership, Data Engineering]
+stack: [Rule engines, Artificial intelligence, LLMs, SQL, Python, REST APIs]
+role: Tax automation project management (ROIT); AI automation development (Planning)
+context: Accounting and tax consulting; independent audit
+period: ROIT (until Feb 2023) · Planning (2023 – 2026)
 diagram:
-  title: AI-assisted validation flow
+  title: Tax automation flow
   stages:
-    - label: Accounting data
-      items: [Charts of accounts, Account mappings, Financial statements]
-    - label: Rules
-      items: [SQL and Python checks, Structure cross-checks]
-    - label: AI assistance
-      items: [LLM agent, Suggested fixes]
-    - label: Review
-      items: [Specialist analysis, Approval]
-    - label: Outcome
-      items: [Validated dataset, Traceable open items]
+    - label: Tax documents
+      items: [Electronic tax documents, Accounting records]
+    - label: Statutory filings
+      items: [EFD-Contribuições, EFD-ICMS/IPI]
+    - label: Cross-check
+      items: [Documents × filings, Discrepancies flagged]
+    - label: Rule engine
+      items: [PIS, COFINS and ICMS rules, Tax reconciliations]
+    - label: AI classification
+      items: [Classification and prioritization, Specialist review]
 ---
 
 ## Overview
 
-Automation initiatives applied to accounting processes at two points in my career: at **ROIT**, as manager of innovation and accounting process automation projects; at **Planning**, building AI-assisted automation of accounting validations and LLM-based agents integrated with tools and data sources.
+Automation applied to tax and accounting processes at two distinct points in my career:
+
+- **ROIT (accounting and tax consulting):** tax automation projects — cross-checking tax documents against statutory filings, automated tax reconciliations, tax rule engines and Artificial Intelligence to classify and prioritize information — led as technology project manager.
+- **Planning (independent audit):** AI-assisted automation of accounting validations, including validation of mappings between charts of accounts, and LLM-based agents integrated with tools and data sources.
 
 ## Business context
 
-Accounting processes involve repetitive checks: confirming structures are correctly related, that mappings between charts of accounts are consistent and that statements reflect source data. These tasks require expertise but consume specialists’ time.
+Brazilian companies must keep issued and received tax documents, the accounting records and the statutory digital filings consistent — such as **EFD-Contribuições** (PIS and COFINS) and **EFD-ICMS/IPI**. Discrepancies between these sources create rework and tax risk, and consume specialists’ time in manual checks.
 
 ## Problem
 
-Manual validation is slow, depends on each analyst’s experience and makes it hard to keep a uniform standard as the number of companies analyzed grows.
+- Manual cross-checks between tax documents and statutory filings.
+- PIS, COFINS and ICMS rules applied case by case, depending on each analyst’s experience.
+- High volumes of items to review, with no uniform prioritization criteria.
 
 ## Objectives
 
-- Automate recurring checks with explicit rules.
-- Use AI to suggest fixes and speed up analysis without taking the decision away from specialists.
-- Reduce repetitive work in operational and analytical processes.
+- Automate cross-checks between tax documents and statutory filings.
+- Formalize tax rules in a verifiable rule engine.
+- Automate recurring tax and accounting reconciliations.
+- Use AI to classify and prioritize what needs human analysis.
 
 ## My responsibilities
 
-- **ROIT:** led innovation and accounting automation projects, gathering requirements with business teams.
-- **Planning:** built automation for accounting validations — including validation of mappings between charts of accounts — and LLM-based AI agents.
+- **ROIT — technology project management:** led innovation and accounting and tax automation projects; gathered requirements with tax and accounting teams; prioritized and tracked deliveries.
+- **Planning — development:** AI-assisted accounting validation automation and LLM-based agents.
 
 ## Architecture and flow
 
-The conceptual flow combines **deterministic rules** (SQL and Python) with **AI assistance**: rules flag inconsistencies, the agent suggests fixes based on accounting context, and the specialist reviews and approves. The outcome is a validated dataset with traceable open items.
+The diagram above shows the conceptual flow of the tax projects: tax documents and records are matched against statutory filings; discrepancies go through a tax rule engine (PIS, COFINS and ICMS) and automated reconciliations; AI classifies and prioritizes items, and specialists review whatever requires judgment.
+
+At Planning, the same principle — **explicit rules first, AI as support, specialist decides** — was applied to accounting validations, such as checking mappings between charts of accounts.
 
 ## Key challenges
 
-- Turning tacit accounting knowledge into verifiable rules.
-- Deciding where AI adds value and where fixed rules are safer.
+- Turning tax legislation and tacit expertise into verifiable rules.
+- Handling company-specific cases without piling up ad hoc rules.
+- Deciding where AI adds value (classification, prioritization, suggestions) and where fixed rules are safer.
 - Keeping suggestions explainable for the people who approve them.
 
 ## Technical decisions
 
-- **Rules first, AI second:** anything that can be checked deterministically does not depend on a language model.
-- **AI as decision support:** suggestions are reviewed by specialists before any change.
-- **Integration with data sources and tools**, so the agent works with the real context of each analysis.
+- **Rules first, AI second:** anything that can be checked deterministically does not depend on an AI model.
+- **AI to classify and prioritize**, focusing human effort on the most relevant cases.
+- **Specialists make the final call** on items involving tax or accounting interpretation.
 
 ## Management and leadership
 
-Managing projects at ROIT — gathering requirements, prioritizing initiatives and bringing technology and accounting teams together — shaped how I run automation work: start from the process, understand the manual effort and automate what is recurring and well defined.
+As project manager at ROIT, I started from the process: understanding tax and accounting routines with business users, identifying what was recurring and well defined, prioritizing the highest-impact automations and tracking deliveries until teams were using them. An accounting background combined with technology management made it possible to discuss tax rules and technical solutions in the same vocabulary.
 
 ## Quality and governance
 
 - Automatic detection kept separate from human approval.
-- Open items logged for follow-up.
-- No client data is shown in this case study.
+- Documented, traceable rules.
+- No client or taxpayer data is shown in this case study.
 
 ## Results
 
-- **Qualitative:** more structured accounting processes and automation of checks that previously relied entirely on manual review.
-- **Quantitative:** not published in this version — impact metrics are pending validation.
+- **Qualitative:** more structured accounting and tax processes, automation of checks that previously relied entirely on manual review, and closer integration between technology and business teams.
+- **Quantitative:** not published — impact metrics not validated for disclosure.
 
 ## Lessons learned
 
-AI applied to accounting works best when surrounded by clear rules and expert review. The real gain comes from combining accounting domain knowledge, data engineering and careful use of LLMs.
+Tax automation works when tax knowledge becomes an explicit rule before it becomes code. AI delivers the most when it prioritizes and classifies within clear limits, not when it replaces expert judgment.

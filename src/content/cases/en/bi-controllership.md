@@ -2,7 +2,6 @@
 title: Business Intelligence & Corporate Controlling
 summary: Power BI dashboards and semantic models for accounting, tax and management analysis — combining DAX and dimensional modeling with a controller’s reading of P&L, balance sheet and financial KPIs.
 order: 4
-kind: corporate
 categories: [Business Intelligence, Project Leadership]
 stack: [Power BI, DAX, SQL, Dimensional modeling, BigQuery]
 role: BI development and BI project leadership
